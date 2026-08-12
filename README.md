@@ -1,8 +1,8 @@
 # Terminal Card
 
-`terminal-card` renders one syntax-highlighted code snippet in a terminal-style
-window as a PNG. Pass the snippet directly, read it from a file, or pipe it over
-stdin. The CLI uses Shiki for highlighting and a locally installed
+`terminal-card` renders a source file in a terminal-style window as a PNG. Its
+title and syntax highlighting are inferred from the filename. Inline source and
+stdin are also supported. The CLI uses Shiki and a locally installed
 Chromium-compatible browser for the screenshot; it does not download a browser.
 
 ## Install
@@ -10,11 +10,19 @@ Chromium-compatible browser for the screenshot; it does not download a browser.
 The package requires Node.js 20 or newer and Chromium, Chromium Browser, or
 Google Chrome.
 
+Install it into your user Nix profile:
+
+```bash
+nix profile add github:cachix/terminal-card
+```
+
+The Nix package includes Chromium on Linux. On macOS, install a Chromium-based
+browser separately and set `TERMINAL_CARD_CHROMIUM` to its executable path.
+
 From a checkout:
 
 ```bash
-npm install
-npm link
+nix profile add .
 ```
 
 Once published, install it globally with:
@@ -25,24 +33,26 @@ npm install --global @cachix/terminal-card
 
 ## Usage
 
-Pass a quoted snippet directly:
+Pass a source file directly. Its basename becomes the title and its extension
+selects the syntax highlighter:
 
 ```bash
-terminal-card \
+terminal-card examples/config.toml --output config.png
+```
+
+Override either inferred value when needed:
+
+```bash
+terminal-card example.conf --title settings.toml --language toml
+```
+
+Use `--snippet` for literal source, or pipe source on stdin:
+
+```bash
+terminal-card --snippet 'const answer = 42;' \
   --title example.js \
-  --language javascript \
-  --output example.png \
-  'const answer = 42;'
-```
+  --language javascript
 
-For multiline snippets, use a file or stdin. The title and language are
-inferred from a filename when possible:
-
-```bash
-terminal-card --file examples/config.toml --output config.png
-```
-
-```bash
 printf 'const answer = 42;\n' | terminal-card \
   --title example.js \
   --language javascript
@@ -52,7 +62,7 @@ Customize the palette and layout with flags:
 
 ```bash
 terminal-card \
-  --file examples/config.toml \
+  examples/config.toml \
   --background '#111827' \
   --background-end '#1f2937' \
   --accent '#8b5cf6' \
@@ -75,3 +85,5 @@ npm install
 npm test
 node bin/terminal-card.mjs --help
 ```
+
+Or enter the Node.js and Chromium development environment with `nix develop`.

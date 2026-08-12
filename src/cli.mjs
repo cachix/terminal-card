@@ -7,12 +7,14 @@ import { parseArguments } from './options.mjs';
 const usage = `Render a syntax-highlighted snippet in a terminal-style card.
 
 Usage:
-  terminal-card [options] '<snippet>'
-  terminal-card [options] --file <path>
+  terminal-card [options] <file>
+  terminal-card [options] --snippet '<code>'
   command | terminal-card [options]
 
 Input and output:
-  -f, --file <path>          Read the snippet from a file
+  file                       Source file; title and language are inferred
+  -f, --file <path>          Explicit form of the positional file argument
+  --snippet <code>           Render literal source instead of reading a file
   -o, --output <path>        Output PNG (default: terminal-card.png)
   --title <text>             Window title (defaults to the input filename)
   -l, --language <name>      Shiki language (inferred for file input)
@@ -67,8 +69,12 @@ export async function runCli(
       return 0;
     }
 
-    const file = options.file ? resolve(cwd, options.file) : undefined;
-    const snippet = await readSnippet({ file, snippet: options.snippet }, { stdin });
+    const readsStdin = options.file === '-';
+    const file = options.file && !readsStdin ? resolve(cwd, options.file) : undefined;
+    const snippet = await readSnippet(
+      { file, snippet: options.snippet, stdinRequested: readsStdin },
+      { stdin },
+    );
     const outputPath = resolve(cwd, options.output);
     const { renderCard } = await import('./render.mjs');
     await renderCard({

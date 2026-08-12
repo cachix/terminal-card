@@ -31,9 +31,22 @@ test('readSnippet reads stdin when the positional input is omitted', async () =>
   );
 });
 
+test('readSnippet reads explicitly requested stdin even when it is a TTY', async () => {
+  const stdin = {
+    isTTY: true,
+    async *[Symbol.asyncIterator]() {
+      yield 'explicit stdin\n';
+    },
+  };
+  assert.equal(
+    await readSnippet({ stdinRequested: true }, { stdin }),
+    'explicit stdin',
+  );
+});
+
 test('readSnippet gives an actionable error for interactive empty input', async () => {
   await assert.rejects(
     readSnippet({ snippet: undefined }, { stdin: { isTTY: true } }),
-    /Pass a quoted snippet, use --file, or pipe the snippet/,
+    /Pass an input file, use --snippet, or pipe the snippet/,
   );
 });

@@ -39,6 +39,7 @@ test('renderDocument applies palette, dimensions, typography, and escaped title'
   assert.match(html, /height: 400px/);
   assert.match(html, /--code-font-size: 28px/);
   assert.match(html, /#0b111a/);
+  assert.match(html, /max-height: 100%/);
 });
 
 test('runCli prints help without requiring input', async () => {
@@ -50,6 +51,6 @@ test('runCli prints help without requiring input', async () => {
   });
 
   assert.equal(status, 0);
-  assert.match(output.join('\n'), /terminal-card \[options\] '<snippet>'/);
+  assert.match(output.join('\n'), /terminal-card \[options\] <file>/);
   assert.deepEqual(errors, []);
 });

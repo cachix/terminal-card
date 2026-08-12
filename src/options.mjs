@@ -18,6 +18,7 @@ const optionNames = new Map([
   ['-l', 'language'],
   ['--file', 'file'],
   ['-f', 'file'],
+  ['--snippet', 'snippet'],
   ['--output', 'output'],
   ['-o', 'output'],
   ['--width', 'width'],
@@ -90,6 +91,10 @@ export function parseArguments(arguments_) {
       parsed.version = true;
       continue;
     }
+    if (parseOptions && argument === '-') {
+      positional.push(argument);
+      continue;
+    }
 
     if (parseOptions && argument.startsWith('--') && argument.includes('=')) {
       const equals = argument.indexOf('=');
@@ -112,18 +117,21 @@ export function parseArguments(arguments_) {
   }
 
   if (positional.length > 1) {
-    throw new Error('Pass the snippet as one quoted argument, through --file, or on stdin.');
+    throw new Error('Pass one input file, use --snippet, or pipe the snippet on stdin.');
   }
   if (parsed.file !== undefined && positional.length > 0) {
-    throw new Error('Use either a positional snippet or --file, not both.');
+    throw new Error('Use either a positional file or --file, not both.');
+  }
+  if (parsed.snippet !== undefined && (parsed.file !== undefined || positional.length > 0)) {
+    throw new Error('Use either file input or --snippet, not both.');
   }
 
   return {
     ...parsed,
-    snippet: positional[0],
+    snippet: nonEmptyString(parsed.snippet, undefined, '--snippet'),
     title: nonEmptyString(parsed.title, undefined, '--title'),
     language: nonEmptyString(parsed.language, undefined, '--language'),
-    file: nonEmptyString(parsed.file, undefined, '--file'),
+    file: nonEmptyString(positional[0] ?? parsed.file, undefined, 'input file'),
     output: nonEmptyString(parsed.output, DEFAULT_OPTIONS.output, '--output'),
     width: positiveNumber(parsed.width, DEFAULT_OPTIONS.width, '--width', {
       integer: true,

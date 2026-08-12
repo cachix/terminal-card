@@ -78,7 +78,10 @@ export function stylesFor(options) {
   }
 
   .panel {
+    display: flex;
+    flex-direction: column;
     width: 100%;
+    max-height: 100%;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
@@ -122,6 +125,11 @@ export function stylesFor(options) {
   .source .shiki {
     margin: 0;
     background: transparent !important;
+  }
+
+  .source {
+    min-height: 0;
+    overflow: hidden;
   }
 
   .source .shiki {

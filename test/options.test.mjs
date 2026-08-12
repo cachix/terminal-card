@@ -3,7 +3,7 @@ import test from 'node:test';
 
 import { DEFAULT_OPTIONS, parseArguments } from '../src/options.mjs';
 
-test('parseArguments accepts a snippet and presentation flags', () => {
+test('parseArguments treats the positional argument as a file', () => {
   const options = parseArguments([
     '--title',
     'example.toml',
@@ -12,10 +12,11 @@ test('parseArguments accepts a snippet and presentation flags', () => {
     '#123',
     '--font-size',
     '26',
-    '[profiles.default]',
+    'examples/config.toml',
   ]);
 
-  assert.equal(options.snippet, '[profiles.default]');
+  assert.equal(options.file, 'examples/config.toml');
+  assert.equal(options.snippet, undefined);
   assert.equal(options.title, 'example.toml');
   assert.equal(options.language, 'toml');
   assert.equal(options.background, '#112233');
@@ -23,8 +24,14 @@ test('parseArguments accepts a snippet and presentation flags', () => {
   assert.equal(options.height, DEFAULT_OPTIONS.height);
 });
 
-test('parseArguments accepts snippets beginning with a hyphen after --', () => {
-  assert.equal(parseArguments(['--', '--example']).snippet, '--example');
+test('parseArguments accepts inline source through --snippet', () => {
+  const options = parseArguments(['--snippet', '--example']);
+  assert.equal(options.snippet, '--example');
+  assert.equal(options.file, undefined);
+});
+
+test('parseArguments accepts - as explicit stdin input', () => {
+  assert.equal(parseArguments(['-']).file, '-');
 });
 
 test('parseArguments rejects invalid colors', () => {
@@ -34,9 +41,16 @@ test('parseArguments rejects invalid colors', () => {
   );
 });
 
-test('parseArguments rejects simultaneous file and positional input', () => {
+test('parseArguments rejects simultaneous file forms', () => {
   assert.throws(
-    () => parseArguments(['--file', 'input.js', 'const value = 1;']),
-    /Use either a positional snippet or --file/,
+    () => parseArguments(['--file', 'input.js', 'other.js']),
+    /Use either a positional file or --file/,
+  );
+});
+
+test('parseArguments rejects simultaneous file and inline input', () => {
+  assert.throws(
+    () => parseArguments(['input.js', '--snippet', 'const value = 1;']),
+    /Use either file input or --snippet/,
   );
 });

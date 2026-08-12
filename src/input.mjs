@@ -47,11 +47,11 @@ function requireSnippet(value) {
 }
 
 export async function readSnippet(
-  { file, snippet },
+  { file, snippet, stdinRequested = false },
   { stdin = process.stdin, read = readFile } = {},
 ) {
   if (file) return requireSnippet(await read(file, 'utf8'));
-  if (snippet !== undefined && snippet !== '-') return requireSnippet(snippet);
-  if (snippet === '-' || !stdin.isTTY) return requireSnippet(await readStream(stdin));
-  throw new Error('Pass a quoted snippet, use --file, or pipe the snippet on stdin.');
+  if (snippet !== undefined) return requireSnippet(snippet);
+  if (stdinRequested || !stdin.isTTY) return requireSnippet(await readStream(stdin));
+  throw new Error('Pass an input file, use --snippet, or pipe the snippet on stdin.');
 }
