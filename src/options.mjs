@@ -2,6 +2,7 @@ export const DEFAULT_OPTIONS = Object.freeze({
   output: 'terminal-card.png',
   width: 1200,
   height: 650,
+  scale: 2,
   fontSize: 21,
   lineHeight: 1.46,
   theme: 'github-dark-default',
@@ -23,6 +24,7 @@ const optionNames = new Map([
   ['-o', 'output'],
   ['--width', 'width'],
   ['--height', 'height'],
+  ['--scale', 'scale'],
   ['--font-size', 'fontSize'],
   ['--line-height', 'lineHeight'],
   ['--theme', 'theme'],
@@ -139,6 +141,7 @@ export function parseArguments(arguments_) {
     height: positiveNumber(parsed.height, DEFAULT_OPTIONS.height, '--height', {
       integer: true,
     }),
+    scale: positiveNumber(parsed.scale, DEFAULT_OPTIONS.scale, '--scale'),
     fontSize: positiveNumber(parsed.fontSize, DEFAULT_OPTIONS.fontSize, '--font-size'),
     lineHeight: positiveNumber(
       parsed.lineHeight,

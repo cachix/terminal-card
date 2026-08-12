@@ -70,6 +70,7 @@ terminal-card \
   --panel '#030712' \
   --width 1200 \
   --height 650 \
+  --scale 2 \
   --font-size 23 \
   --line-height 1.52 \
   --output config.png

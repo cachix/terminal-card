@@ -22,6 +22,7 @@ Input and output:
 Presentation:
   --width <pixels>           Image width (default: 1200)
   --height <pixels>          Image height (default: 650)
+  --scale <number>           Output pixel density (default: 2)
   --font-size <pixels>       Code font size (default: 21)
   --line-height <number>     Code line height (default: 1.46)
   --theme <name>             Shiki theme (default: github-dark-default)
