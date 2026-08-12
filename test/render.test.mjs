@@ -40,6 +40,11 @@ test('renderDocument applies palette, dimensions, typography, and escaped title'
   assert.match(html, /--code-font-size: 28px/);
   assert.match(html, /#0b111a/);
   assert.match(html, /max-height: 100%/);
+  assert.match(html, /flex: 0 0 47px/);
+  assert.match(html, /\.source \.shiki \{[\s\S]*font-size: var\(--code-font-size\)/);
+  assert.match(html, /highlightedSource\.scrollWidth <= source\.clientWidth/);
+  assert.match(html, /highlightedSource\.scrollHeight <= source\.clientHeight/);
+  assert.match(html, /document\.fonts\?\.ready\.then\(fitSource\)/);
 });
 
 test('runCli prints help without requiring input', async () => {

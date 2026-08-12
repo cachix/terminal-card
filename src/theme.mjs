@@ -94,6 +94,7 @@ export function stylesFor(options) {
   }
 
   .panel-header {
+    flex: 0 0 47px;
     display: grid;
     grid-template-columns: 72px 1fr auto;
     align-items: center;
@@ -128,6 +129,8 @@ export function stylesFor(options) {
   }
 
   .source {
+    flex: 1 1 auto;
+    min-width: 0;
     min-height: 0;
     overflow: hidden;
   }
@@ -135,14 +138,51 @@ export function stylesFor(options) {
   .source .shiki {
     overflow: hidden;
     padding: 27px 30px;
-  }
-
-  .source code {
     font-family: "CaskaydiaMono Nerd Font Mono", "DejaVu Sans Mono", monospace;
     font-size: var(--code-font-size);
     line-height: var(--code-line-height);
   }
 `;
+}
+
+function fittingScript() {
+  return `<script>
+    (() => {
+      const fitSource = () => {
+        const source = document.querySelector('.source');
+        const highlightedSource = source?.querySelector('.shiki');
+        if (!source || !highlightedSource) return;
+
+        highlightedSource.style.fontSize = '';
+        const preferredSize = Number.parseFloat(
+          getComputedStyle(highlightedSource).fontSize,
+        );
+        const fits = () =>
+          highlightedSource.scrollWidth <= source.clientWidth + 1
+          && highlightedSource.scrollHeight <= source.clientHeight + 1;
+
+        if (fits()) return;
+
+        let lowerSize = 1;
+        let upperSize = preferredSize;
+        highlightedSource.style.fontSize = lowerSize + 'px';
+
+        if (!fits()) return;
+
+        for (let iteration = 0; iteration < 12; iteration += 1) {
+          const candidateSize = (lowerSize + upperSize) / 2;
+          highlightedSource.style.fontSize = candidateSize + 'px';
+          if (fits()) lowerSize = candidateSize;
+          else upperSize = candidateSize;
+        }
+
+        highlightedSource.style.fontSize = lowerSize + 'px';
+      };
+
+      fitSource();
+      document.fonts?.ready.then(fitSource);
+    })();
+  </script>`;
 }
 
 export function renderDocument(options, highlightedSource) {
@@ -156,6 +196,7 @@ export function renderDocument(options, highlightedSource) {
   </head>
   <body>
     <main class="canvas">${codePanel(options, highlightedSource)}</main>
+    ${fittingScript()}
   </body>
 </html>`;
 }

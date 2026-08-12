@@ -22,6 +22,11 @@ test('parseArguments treats the positional argument as a file', () => {
   assert.equal(options.background, '#112233');
   assert.equal(options.fontSize, 26);
   assert.equal(options.height, DEFAULT_OPTIONS.height);
+  assert.equal(options.scale, 2);
+});
+
+test('parseArguments accepts a custom output scale', () => {
+  assert.equal(parseArguments(['--scale', '1.5', 'example.js']).scale, 1.5);
 });
 
 test('parseArguments accepts inline source through --snippet', () => {

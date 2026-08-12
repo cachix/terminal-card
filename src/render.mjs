@@ -53,7 +53,7 @@ export async function renderCard(options) {
         '--disable-background-networking',
         '--disable-dev-shm-usage',
         '--disable-gpu',
-        '--force-device-scale-factor=1',
+        `--force-device-scale-factor=${options.scale}`,
         '--hide-scrollbars',
         '--run-all-compositor-stages-before-draw',
         '--virtual-time-budget=1000',
