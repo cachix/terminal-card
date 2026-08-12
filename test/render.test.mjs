@@ -9,7 +9,7 @@ import { renderDocument } from '../src/theme.mjs';
 test('findChromium prefers the explicit executable', () => {
   const attempted = [];
   const chromium = findChromium('/custom/chrome', {
-    env: { SOCIAL_CARD_CHROMIUM: '/environment/chrome' },
+    env: { TERMINAL_CARD_CHROMIUM: '/environment/chrome' },
     spawn: (candidate) => {
       attempted.push(candidate);
       return { status: candidate === '/custom/chrome' ? 0 : 1 };
@@ -50,6 +50,6 @@ test('runCli prints help without requiring input', async () => {
   });
 
   assert.equal(status, 0);
-  assert.match(output.join('\n'), /social-card \[options\] '<snippet>'/);
+  assert.match(output.join('\n'), /terminal-card \[options\] '<snippet>'/);
   assert.deepEqual(errors, []);
 });

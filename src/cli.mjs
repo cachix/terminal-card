@@ -4,16 +4,16 @@ import { basename, relative, resolve } from 'node:path';
 import { inferLanguage, readSnippet } from './input.mjs';
 import { parseArguments } from './options.mjs';
 
-const usage = `Render a syntax-highlighted snippet as a social card.
+const usage = `Render a syntax-highlighted snippet in a terminal-style card.
 
 Usage:
-  social-card [options] '<snippet>'
-  social-card [options] --file <path>
-  command | social-card [options]
+  terminal-card [options] '<snippet>'
+  terminal-card [options] --file <path>
+  command | terminal-card [options]
 
 Input and output:
   -f, --file <path>          Read the snippet from a file
-  -o, --output <path>        Output PNG (default: social-card.png)
+  -o, --output <path>        Output PNG (default: terminal-card.png)
   --title <text>             Window title (defaults to the input filename)
   -l, --language <name>      Shiki language (inferred for file input)
 
@@ -31,7 +31,7 @@ Presentation:
 
 Browser:
   --chromium <path>          Chromium executable to use
-  SOCIAL_CARD_CHROMIUM       Chromium executable when the flag is omitted
+  TERMINAL_CARD_CHROMIUM     Chromium executable when the flag is omitted
   CHROME_PATH                Secondary Chromium executable fallback
 
 Other:
@@ -84,7 +84,7 @@ export async function runCli(
     stdout(`Rendered ${displayedPath.startsWith('..') ? outputPath : displayedPath}`);
     return 0;
   } catch (error) {
-    stderr(`social-card: ${error instanceof Error ? error.message : error}`);
+    stderr(`terminal-card: ${error instanceof Error ? error.message : error}`);
     return 1;
   }
 }

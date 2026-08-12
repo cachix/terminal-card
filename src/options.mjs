@@ -1,5 +1,5 @@
 export const DEFAULT_OPTIONS = Object.freeze({
-  output: 'social-card.png',
+  output: 'terminal-card.png',
   width: 1200,
   height: 650,
   fontSize: 21,

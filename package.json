@@ -1,19 +1,19 @@
 {
-  "name": "@cachix/social-card",
+  "name": "@cachix/terminal-card",
   "version": "0.1.0",
-  "description": "Render a syntax-highlighted snippet as a social card",
+  "description": "Render a syntax-highlighted snippet in a terminal-style card",
   "license": "Apache-2.0",
-  "homepage": "https://github.com/cachix/social-card-cli#readme",
+  "homepage": "https://github.com/cachix/terminal-card#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cachix/social-card-cli.git"
+    "url": "git+https://github.com/cachix/terminal-card.git"
   },
   "bugs": {
-    "url": "https://github.com/cachix/social-card-cli/issues"
+    "url": "https://github.com/cachix/terminal-card/issues"
   },
   "type": "module",
   "bin": {
-    "social-card": "bin/social-card.mjs"
+    "terminal-card": "bin/terminal-card.mjs"
   },
   "exports": "./src/index.mjs",
   "files": [

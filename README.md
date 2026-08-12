@@ -1,9 +1,9 @@
-# Social Card
+# Terminal Card
 
-`social-card` renders one syntax-highlighted code snippet as a PNG. Pass the
-snippet directly, read it from a file, or pipe it over stdin. The CLI uses Shiki
-for highlighting and a locally installed Chromium-compatible browser for the
-screenshot; it does not download a browser.
+`terminal-card` renders one syntax-highlighted code snippet in a terminal-style
+window as a PNG. Pass the snippet directly, read it from a file, or pipe it over
+stdin. The CLI uses Shiki for highlighting and a locally installed
+Chromium-compatible browser for the screenshot; it does not download a browser.
 
 ## Install
 
@@ -20,7 +20,7 @@ npm link
 Once published, install it globally with:
 
 ```bash
-npm install --global @cachix/social-card
+npm install --global @cachix/terminal-card
 ```
 
 ## Usage
@@ -28,7 +28,7 @@ npm install --global @cachix/social-card
 Pass a quoted snippet directly:
 
 ```bash
-social-card \
+terminal-card \
   --title example.js \
   --language javascript \
   --output example.png \
@@ -39,11 +39,11 @@ For multiline snippets, use a file or stdin. The title and language are
 inferred from a filename when possible:
 
 ```bash
-social-card --file examples/config.toml --output config.png
+terminal-card --file examples/config.toml --output config.png
 ```
 
 ```bash
-printf 'const answer = 42;\n' | social-card \
+printf 'const answer = 42;\n' | terminal-card \
   --title example.js \
   --language javascript
 ```
@@ -51,7 +51,7 @@ printf 'const answer = 42;\n' | social-card \
 Customize the palette and layout with flags:
 
 ```bash
-social-card \
+terminal-card \
   --file examples/config.toml \
   --background '#111827' \
   --background-end '#1f2937' \
@@ -65,7 +65,7 @@ social-card \
   --output config.png
 ```
 
-Run `social-card --help` for every option. Set `SOCIAL_CARD_CHROMIUM` or
+Run `terminal-card --help` for every option. Set `TERMINAL_CARD_CHROMIUM` or
 `CHROME_PATH` when the browser executable is not available on `PATH`.
 
 ## Development
@@ -73,5 +73,5 @@ Run `social-card --help` for every option. Set `SOCIAL_CARD_CHROMIUM` or
 ```bash
 npm install
 npm test
-node bin/social-card.mjs --help
+node bin/terminal-card.mjs --help
 ```

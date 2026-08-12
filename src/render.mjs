@@ -14,7 +14,7 @@ export function findChromium(
 ) {
   const candidates = [
     explicitChromium,
-    env.SOCIAL_CARD_CHROMIUM,
+    env.TERMINAL_CARD_CHROMIUM,
     env.CHROME_PATH,
     'chromium',
     'chromium-browser',
@@ -28,7 +28,7 @@ export function findChromium(
   }
 
   throw new Error(
-    'Chromium was not found. Pass --chromium or set SOCIAL_CARD_CHROMIUM.',
+    'Chromium was not found. Pass --chromium or set TERMINAL_CARD_CHROMIUM.',
   );
 }
 
@@ -36,7 +36,7 @@ export async function renderCard(options) {
   const chromium = findChromium(options.chromium);
   const outputPath = resolve(options.outputPath);
   await mkdir(dirname(outputPath), { recursive: true });
-  const temporaryDirectory = await mkdtemp(join(tmpdir(), 'social-card-'));
+  const temporaryDirectory = await mkdtemp(join(tmpdir(), 'terminal-card-'));
 
   try {
     const highlightedSource = await codeToHtml(options.snippet, {
